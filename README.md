@@ -4,6 +4,12 @@ A working, responsive prototype of StudyTrack — the Modern Lavender academic p
 
 No build step, no framework, no dependencies. Open it in a browser and use it.
 
+## Links
+
+- **Live app:** https://studytrack-kappa.vercel.app
+- **GitHub:** https://github.com/studentwleec/studytrack
+- **Vercel project:** https://vercel.com/students-weleec/studytrack
+
 ## Run
 
 ```powershell
