@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="StudyTrack — a calm, modern academic task manager for students.">
+  <meta name="theme-color" content="#F8FAFC">
+  <title>StudyTrack — Academic productivity</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238B5CF6'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/app.css">
+  <script>
+    (() => {
+      try {
+        const raw = localStorage.getItem('studytrack.demo.v1');
+        const pref = raw ? (JSON.parse(raw).settings || {}).theme || 'system' : 'system';
+        const dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (error) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Skip to content</a>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <a class="brand" href="#/overview" aria-label="StudyTrack — Overview">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 12.5 10 16l7.5-8"></path>
+            <path d="M4 19h16"></path>
+          </svg>
+        </span>
+        <span class="brand__text">StudyTrack</span>
+      </a>
+
+      <nav class="sidebar__nav" aria-label="Primary">
+        <p class="sidebar__label">Workspace</p>
+        <a class="nav-item" data-nav="overview" href="#/overview" title="Overview">
+          <svg class="icon" aria-hidden="true"><use href="#i-layout-dashboard"></use></svg>
+          <span>Overview</span>
+        </a>
+        <a class="nav-item" data-nav="tasks" href="#/tasks" title="Tasks">
+          <svg class="icon" aria-hidden="true"><use href="#i-list-checks"></use></svg>
+          <span>Tasks</span>
+          <span class="nav-count" id="nav-task-count" hidden></span>
+        </a>
+        <a class="nav-item" data-nav="calendar" href="#/calendar" title="Calendar">
+          <svg class="icon" aria-hidden="true"><use href="#i-calendar-days"></use></svg>
+          <span>Calendar</span>
+        </a>
+        <a class="nav-item" data-nav="courses" href="#/courses" title="Courses">
+          <svg class="icon" aria-hidden="true"><use href="#i-book-open"></use></svg>
+          <span>Courses</span>
+        </a>
+        <a class="nav-item" data-nav="progress" href="#/progress" title="Progress">
+          <svg class="icon" aria-hidden="true"><use href="#i-chart-column"></use></svg>
+          <span>Progress</span>
+        </a>
+
+        <p class="sidebar__label sidebar__label--spaced">Account</p>
+        <a class="nav-item" data-nav="settings" href="#/settings" title="Settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+          <span>Settings</span>
+        </a>
+        <button class="nav-item nav-item--button" type="button" data-action="help" title="Help">
+          <svg class="icon" aria-hidden="true"><use href="#i-circle-help"></use></svg>
+          <span>Help</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <button class="profile" type="button" data-action="profile-menu" aria-haspopup="menu">
+          <span class="avatar avatar--sm" id="sidebar-avatar">MC</span>
+          <span class="profile__text">
+            <strong id="sidebar-name">Maya Chen</strong>
+            <span id="sidebar-term">Fall 2026</span>
+          </span>
+          <svg class="icon icon--sm profile__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="scrim" id="sidebar-scrim" data-action="close-sidebar" hidden></div>
+
+    <div class="app__body">
+      <header class="topbar">
+        <button class="icon-btn topbar__menu" type="button" data-action="open-sidebar" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+
+        <div class="topbar__context" id="topbar-context">Overview</div>
+
+        <button class="search-trigger" type="button" data-action="open-search" aria-label="Search tasks and courses">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <span class="search-trigger__text">Search tasks and courses</span>
+        </button>
+
+        <div class="topbar__actions">
+          <button class="icon-btn topbar__add" type="button" data-action="new-task" aria-label="New task">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+          </button>
+          <button class="icon-btn notif-btn" type="button" data-action="notifications" aria-label="Notifications" aria-haspopup="dialog">
+            <svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>
+            <span class="notif-dot" id="notif-dot" hidden></span>
+          </button>
+          <button class="avatar avatar--button" type="button" id="topbar-avatar" data-action="profile-menu" aria-label="MC — open profile menu" aria-haspopup="menu">MC</button>
+        </div>
+      </header>
+
+      <main class="main" id="app-main" tabindex="-1"></main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary mobile">
+      <a class="bottom-nav__item" data-nav="overview" href="#/overview">
+        <svg class="icon" aria-hidden="true"><use href="#i-layout-dashboard"></use></svg>
+        <span>Overview</span>
+      </a>
+      <a class="bottom-nav__item" data-nav="tasks" href="#/tasks">
+        <svg class="icon" aria-hidden="true"><use href="#i-list-checks"></use></svg>
+        <span>Tasks</span>
+      </a>
+      <a class="bottom-nav__item" data-nav="calendar" href="#/calendar">
+        <svg class="icon" aria-hidden="true"><use href="#i-calendar-days"></use></svg>
+        <span>Calendar</span>
+      </a>
+      <a class="bottom-nav__item" data-nav="courses" href="#/courses">
+        <svg class="icon" aria-hidden="true"><use href="#i-book-open"></use></svg>
+        <span>Courses</span>
+      </a>
+      <a class="bottom-nav__item" data-nav="progress" href="#/progress">
+        <svg class="icon" aria-hidden="true"><use href="#i-chart-column"></use></svg>
+        <span>Progress</span>
+      </a>
+    </nav>
+
+    <button class="fab" type="button" data-action="new-task" aria-label="New task">
+      <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+      <span class="fab__label">New task</span>
+    </button>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="popover-root"></div>
+  <div class="toast-root" id="toast-root" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
